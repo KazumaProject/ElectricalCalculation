@@ -1,5 +1,7 @@
 export type QuantityKey = "power" | "current" | "voltage" | "resistance";
 
+export type ThemeMode = "light" | "dark";
+
 export type FormulaKey =
   | "powerByVoltageCurrent"
   | "powerByCurrentResistance"

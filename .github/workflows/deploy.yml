@@ -32,10 +32,8 @@ jobs:
 
       - name: Build
         run: npm run build
-        env:
-          VITE_GITHUB_PAGES_REPO: ${{ github.event.repository.name }}
 
-      - name: Setup Pages
+      - name: Configure Pages
         uses: actions/configure-pages@v5
 
       - name: Upload artifact

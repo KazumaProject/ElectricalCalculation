@@ -1,11 +1,13 @@
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import type { Translation } from "../i18n";
-import type { LanguageCode } from "../types/electrical";
+import type { LanguageCode, ThemeMode } from "../types/electrical";
 
 type AppHeaderProps = {
   language: LanguageCode;
+  theme: ThemeMode;
   t: Translation;
   onLanguageChange: (language: LanguageCode) => void;
+  onThemeToggle: () => void;
 };
 
 function LightningIcon() {
@@ -28,11 +30,22 @@ function LightningIcon() {
   );
 }
 
-export function AppHeader({ language, t, onLanguageChange }: AppHeaderProps) {
+export function AppHeader({
+  language,
+  theme,
+  t,
+  onLanguageChange,
+  onThemeToggle,
+}: AppHeaderProps) {
+  const nextThemeLabel = theme === "light" ? "Dark" : "Light";
+  const nextThemeIcon = theme === "light" ? "🌙" : "☀️";
+  const nextThemeAriaLabel =
+    theme === "light" ? "Switch to dark mode" : "Switch to light mode";
+
   return (
     <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
       <div className="flex items-center gap-4">
-        <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-white/80 bg-app-raised shadow-clay-soft">
+        <div className="header-icon grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-app-raised shadow-clay-soft">
           <LightningIcon />
         </div>
         <div>
@@ -43,11 +56,22 @@ export function AppHeader({ language, t, onLanguageChange }: AppHeaderProps) {
         </div>
       </div>
 
-      <LanguageSwitcher
-        language={language}
-        t={t}
-        onLanguageChange={onLanguageChange}
-      />
+      <div className="flex flex-wrap items-center gap-3">
+        <LanguageSwitcher
+          language={language}
+          t={t}
+          onLanguageChange={onLanguageChange}
+        />
+        <button
+          type="button"
+          className="theme-toggle"
+          aria-label={nextThemeAriaLabel}
+          onClick={onThemeToggle}
+        >
+          <span aria-hidden="true">{nextThemeIcon}</span>
+          <span>{nextThemeLabel}</span>
+        </button>
+      </div>
     </header>
   );
 }

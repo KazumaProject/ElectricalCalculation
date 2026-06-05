@@ -10,10 +10,17 @@ import {
   LANGUAGE_STORAGE_KEY,
   translations,
 } from "./i18n";
-import type { FormulaKey, LanguageCode, QuantityKey } from "./types/electrical";
+import { applyTheme, getInitialTheme, getNextTheme, THEME_STORAGE_KEY } from "./theme";
+import type {
+  FormulaKey,
+  LanguageCode,
+  QuantityKey,
+  ThemeMode,
+} from "./types/electrical";
 
 function App() {
   const [language, setLanguage] = useState<LanguageCode>(() => getStoredLanguage());
+  const [theme, setTheme] = useState<ThemeMode>(() => getInitialTheme());
   const [selectedQuantity, setSelectedQuantity] = useState<QuantityKey | null>(null);
   const [selectedFormula, setSelectedFormula] = useState<FormulaKey | null>(null);
 
@@ -23,16 +30,36 @@ function App() {
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
   }, [language]);
 
+  useEffect(() => {
+    applyTheme(theme);
+
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Theme still applies even if storage is unavailable.
+    }
+  }, [theme]);
+
   const handleFormulaSelect = (formulaKey: FormulaKey) => {
     const formula = formulaByKey[formulaKey];
     setSelectedFormula(formulaKey);
     setSelectedQuantity(formula.target);
   };
 
+  const handleThemeToggle = () => {
+    setTheme((currentTheme) => getNextTheme(currentTheme));
+  };
+
   return (
     <div className="min-h-screen bg-app-background px-3 py-4 text-app-text sm:px-5 lg:px-8">
-      <main className="mx-auto flex w-full max-w-[1240px] flex-col gap-5 rounded-[32px] border border-white/75 bg-app-card/90 p-4 shadow-clay sm:rounded-[38px] sm:p-7">
-        <AppHeader language={language} onLanguageChange={setLanguage} t={t} />
+      <main className="app-frame mx-auto flex w-full max-w-[1240px] flex-col gap-5 rounded-[32px] bg-app-card p-4 shadow-clay sm:rounded-[38px] sm:p-7">
+        <AppHeader
+          language={language}
+          theme={theme}
+          t={t}
+          onLanguageChange={setLanguage}
+          onThemeToggle={handleThemeToggle}
+        />
 
         <section className="flex flex-col items-center gap-5">
           <OhmFormulaCircle

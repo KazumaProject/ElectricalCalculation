@@ -27,7 +27,7 @@ export function ResultCard({ result, language, t }: ResultCardProps) {
 
   if (!result.ok) {
     return (
-      <div className="rounded-[24px] border border-quantity-power/30 bg-white/45 p-4 text-quantity-power shadow-inset">
+      <div className="result-error-card rounded-[24px] p-4 text-quantity-power shadow-inset">
         <p className="font800">{t.errors[result.errorKey]}</p>
       </div>
     );

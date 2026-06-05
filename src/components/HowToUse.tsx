@@ -34,7 +34,7 @@ export function HowToUse({ t }: HowToUseProps) {
       <ol className="space-y-3">
         {t.howToUse.map((step, index) => (
           <li key={step} className="flex items-start gap-3 text-app-text">
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-app-text text-sm font800 text-white shadow-clay-soft">
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-app-text text-sm font800 text-app-card shadow-clay-soft">
               {index + 1}
             </span>
             <span className="pt-0.5 text-base leading-relaxed">{step}</span>
