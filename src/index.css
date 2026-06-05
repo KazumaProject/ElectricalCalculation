@@ -1,0 +1,482 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #2b2b2f;
+  background: #f7f3ee;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 300px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    linear-gradient(135deg, rgba(255, 248, 240, 0.75), rgba(247, 243, 238, 0.2)),
+    #f7f3ee;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+@layer utilities {
+  .font700 {
+    font-weight: 700;
+  }
+
+  .font800 {
+    font-weight: 800;
+  }
+
+  .font900 {
+    font-weight: 900;
+  }
+}
+
+@layer components {
+  .clay-panel {
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 28px;
+    background:
+      linear-gradient(145deg, rgba(255, 248, 240, 0.94), rgba(243, 238, 232, 0.88));
+    box-shadow:
+      10px 14px 24px rgba(120, 101, 82, 0.13),
+      -9px -9px 22px rgba(255, 255, 255, 0.78),
+      inset 1px 1px 1px rgba(255, 255, 255, 0.92);
+    padding: 18px;
+  }
+
+  .calculator-shell {
+    width: min(100%, 760px);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 28px;
+    background:
+      linear-gradient(145deg, rgba(255, 248, 240, 0.94), rgba(243, 238, 232, 0.86));
+    box-shadow:
+      10px 14px 24px rgba(120, 101, 82, 0.13),
+      -9px -9px 22px rgba(255, 255, 255, 0.8),
+      inset 1px 1px 1px rgba(255, 255, 255, 0.94);
+    padding: 20px;
+  }
+
+  .chart-path {
+    cursor: pointer;
+    transition:
+      filter 180ms ease,
+      opacity 180ms ease,
+      stroke-width 180ms ease,
+      transform 180ms ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .chart-path:hover {
+    opacity: 0.92;
+  }
+
+  .inner-chart-path:hover {
+    opacity: 0.95;
+  }
+
+  .chart-path:active {
+    transform: scale(0.992);
+  }
+
+  .chart-outer-label {
+    align-items: center;
+    color: #2b2b2f;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+    pointer-events: none;
+    text-align: center;
+    width: 100%;
+  }
+
+  .chart-outer-label-current,
+  .chart-outer-label-voltage {
+    gap: 2px;
+  }
+
+  .chart-symbol {
+    color: var(--accent);
+    font-size: 70px;
+    font-weight: 900;
+    line-height: 0.9;
+    text-shadow:
+      2px 3px 0 rgba(255, 255, 255, 0.95),
+      0 3px 9px rgba(87, 69, 56, 0.16);
+  }
+
+  .chart-label {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.08;
+  }
+
+  .chart-unit {
+    color: #2b2b2f;
+    font-size: 18px;
+    line-height: 1.2;
+    margin-top: 6px;
+  }
+
+  .chart-decorative-icon {
+    display: block;
+    font-size: 50px;
+    font-weight: 900;
+    line-height: 0.9;
+    margin-bottom: 4px;
+    opacity: 0.88;
+    text-shadow:
+      2px 3px 0 rgba(255, 255, 255, 0.9),
+      0 3px 7px rgba(87, 69, 56, 0.14);
+  }
+
+  .chart-decorative-svg {
+    display: block;
+    height: 42px;
+    margin-bottom: 8px;
+    opacity: 0.82;
+    width: 58px;
+    filter: drop-shadow(2px 3px 0 rgba(255, 255, 255, 0.8))
+      drop-shadow(0 3px 5px rgba(87, 69, 56, 0.14));
+  }
+
+  .chart-outer-label-current .chart-decorative-svg,
+  .chart-outer-label-voltage .chart-decorative-svg {
+    height: 46px;
+    margin-top: 22px;
+    width: 78px;
+  }
+
+  .chart-formula-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .chart-formula-button {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    color: #2b2b2f;
+    display: flex;
+    gap: 10px;
+    min-height: 34px;
+    padding: 3px 8px;
+    text-align: left;
+    transition:
+      background 160ms ease,
+      box-shadow 160ms ease,
+      transform 160ms ease;
+    width: fit-content;
+  }
+
+  .chart-formula-button:hover {
+    background: rgba(255, 255, 255, 0.42);
+    transform: translateY(-1px);
+  }
+
+  .chart-formula-button:active {
+    transform: translateY(1px);
+  }
+
+  .chart-formula-button.is-selected {
+    background: rgba(255, 248, 240, 0.78);
+    box-shadow:
+      4px 5px 10px rgba(120, 101, 82, 0.12),
+      -4px -4px 9px rgba(255, 255, 255, 0.78),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.84);
+  }
+
+  .chart-number {
+    align-items: center;
+    background: var(--accent);
+    border: 2px solid rgba(255, 255, 255, 0.68);
+    border-radius: 999px;
+    box-shadow:
+      1px 2px 5px rgba(87, 69, 56, 0.18),
+      inset 1px 1px 2px rgba(255, 255, 255, 0.52);
+    color: white;
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: 16px;
+    font-weight: 900;
+    height: 26px;
+    justify-content: center;
+    width: 26px;
+  }
+
+  .chart-expression {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+
+  .chart-formula-list-voltage .chart-expression,
+  .chart-formula-list-current .chart-expression {
+    font-size: 18px;
+  }
+
+  .chart-center-label {
+    align-items: center;
+    color: #2b2b2f;
+    display: flex;
+    flex-direction: column;
+    font-size: 24px;
+    font-weight: 900;
+    height: 100%;
+    justify-content: center;
+    line-height: 1.04;
+    pointer-events: none;
+    text-align: center;
+    text-shadow:
+      1px 2px 0 rgba(255, 255, 255, 0.9),
+      0 4px 7px rgba(87, 69, 56, 0.12);
+    width: 100%;
+  }
+
+  .chart-center-icon {
+    height: 28px;
+    margin-top: 8px;
+    width: 28px;
+  }
+
+  .basic-formula-card {
+    align-items: center;
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.55), rgba(255, 248, 240, 0.35));
+    border: 1px solid color-mix(in srgb, var(--accent) 34%, white);
+    border-radius: 14px;
+    box-shadow:
+      5px 7px 12px rgba(120, 101, 82, 0.1),
+      -5px -5px 12px rgba(255, 255, 255, 0.7),
+      inset 1px 1px 1px rgba(255, 255, 255, 0.86);
+    color: var(--accent);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    justify-content: center;
+    min-height: 106px;
+    padding: 18px 12px;
+    transition:
+      box-shadow 160ms ease,
+      transform 160ms ease,
+      background 160ms ease;
+  }
+
+  .basic-formula-card:hover {
+    background: rgba(255, 255, 255, 0.55);
+    transform: translateY(-1px);
+  }
+
+  .basic-formula-card:active {
+    box-shadow:
+      inset 5px 6px 12px rgba(120, 101, 82, 0.12),
+      inset -5px -5px 12px rgba(255, 255, 255, 0.72);
+    transform: translateY(1px);
+  }
+
+  .basic-formula-card.is-selected {
+    box-shadow:
+      0 0 0 3px color-mix(in srgb, var(--accent) 20%, white),
+      7px 9px 14px rgba(120, 101, 82, 0.12),
+      -6px -6px 14px rgba(255, 255, 255, 0.76);
+  }
+
+  .basic-formula-expression {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-style: italic;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .basic-formula-label {
+    color: var(--accent);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .input-clay-group {
+    color: #2b2b2f;
+    display: flex;
+    flex-direction: column;
+    font-size: 15px;
+    font-weight: 800;
+    gap: 9px;
+  }
+
+  .clay-input {
+    background: rgba(255, 248, 240, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    border-radius: 18px;
+    box-shadow:
+      inset 7px 8px 14px rgba(120, 101, 82, 0.12),
+      inset -7px -7px 14px rgba(255, 255, 255, 0.82);
+    color: #2b2b2f;
+    min-height: 52px;
+    outline: none;
+    padding: 0 16px;
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+    width: 100%;
+  }
+
+  .clay-input:focus {
+    border-color: color-mix(in srgb, var(--accent) 44%, white);
+    box-shadow:
+      inset 7px 8px 14px rgba(120, 101, 82, 0.12),
+      inset -7px -7px 14px rgba(255, 255, 255, 0.82),
+      0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+
+  .primary-clay-button,
+  .secondary-clay-button {
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 999px;
+    font-weight: 900;
+    min-height: 48px;
+    padding: 0 24px;
+    transition:
+      box-shadow 160ms ease,
+      transform 160ms ease,
+      background 160ms ease;
+  }
+
+  .primary-clay-button {
+    background: linear-gradient(145deg, #fff8f0, #f4dfd7);
+    box-shadow:
+      7px 9px 15px rgba(120, 101, 82, 0.14),
+      -6px -6px 14px rgba(255, 255, 255, 0.78),
+      inset 1px 1px 1px rgba(255, 255, 255, 0.9);
+    color: #2b2b2f;
+  }
+
+  .secondary-clay-button {
+    background: rgba(255, 248, 240, 0.45);
+    box-shadow:
+      inset 5px 6px 12px rgba(120, 101, 82, 0.11),
+      inset -5px -5px 12px rgba(255, 255, 255, 0.76);
+    color: #77727a;
+  }
+
+  .primary-clay-button:hover,
+  .secondary-clay-button:hover {
+    background: rgba(255, 255, 255, 0.66);
+    transform: translateY(-1px);
+  }
+
+  .primary-clay-button:active,
+  .secondary-clay-button:active {
+    transform: translateY(1px);
+  }
+
+  .result-card {
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, white);
+    border-radius: 24px;
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.56), rgba(255, 248, 240, 0.44));
+    box-shadow:
+      7px 9px 16px rgba(120, 101, 82, 0.12),
+      -6px -6px 15px rgba(255, 255, 255, 0.72),
+      inset 1px 1px 1px rgba(255, 255, 255, 0.84);
+    padding: 18px;
+  }
+
+  .result-value {
+    align-items: baseline;
+    color: var(--accent);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .result-value span {
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .result-value small {
+    font-size: 20px;
+    font-weight: 900;
+  }
+}
+
+@media (max-width: 720px) {
+  .chart-symbol {
+    font-size: 62px;
+  }
+
+  .chart-label {
+    font-size: 25px;
+  }
+
+  .chart-unit {
+    font-size: 16px;
+  }
+
+  .chart-expression {
+    font-size: 21px;
+  }
+
+  .chart-formula-list-voltage .chart-expression,
+  .chart-formula-list-current .chart-expression {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .chart-formula-button {
+    gap: 7px;
+  }
+
+  .chart-expression {
+    font-size: 19px;
+  }
+
+  .chart-formula-list-voltage .chart-expression,
+  .chart-formula-list-current .chart-expression {
+    font-size: 17px;
+  }
+
+  .chart-number {
+    font-size: 14px;
+    height: 24px;
+    width: 24px;
+  }
+}
