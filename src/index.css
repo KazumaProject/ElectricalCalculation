@@ -3,16 +3,154 @@
 @tailwind utilities;
 
 :root {
-  color: #2b2b2f;
-  background: #f7f3ee;
+  --color-app-background: #f7f3ee;
+  --color-app-card: #f3eee8;
+  --color-app-raised: #fff8f0;
+  --color-app-text: #2b2b2f;
+  --color-app-muted: #77727a;
+  --color-border-soft: rgba(255, 255, 255, 0.78);
+  --color-panel-gradient-start: rgba(255, 248, 240, 0.94);
+  --color-panel-gradient-end: rgba(243, 238, 232, 0.88);
+  --color-body-gradient-start: rgba(255, 248, 240, 0.75);
+  --color-body-gradient-end: rgba(247, 243, 238, 0.2);
+  --shadow-clay: 12px 18px 30px rgba(120, 101, 82, 0.16),
+    -10px -10px 24px rgba(255, 255, 255, 0.9),
+    inset 1px 1px 1px rgba(255, 255, 255, 0.95);
+  --shadow-clay-soft: 8px 12px 22px rgba(120, 101, 82, 0.12),
+    -8px -8px 18px rgba(255, 255, 255, 0.86),
+    inset 1px 1px 1px rgba(255, 255, 255, 0.85);
+  --shadow-inset: inset 7px 9px 18px rgba(142, 119, 96, 0.16),
+    inset -7px -8px 18px rgba(255, 255, 255, 0.9);
+  --shadow-panel: 10px 14px 24px rgba(120, 101, 82, 0.13),
+    -9px -9px 22px rgba(255, 255, 255, 0.78),
+    inset 1px 1px 1px rgba(255, 255, 255, 0.92);
+  --shadow-button: 7px 9px 15px rgba(120, 101, 82, 0.14),
+    -6px -6px 14px rgba(255, 255, 255, 0.78),
+    inset 1px 1px 1px rgba(255, 255, 255, 0.9);
+  --shadow-input: inset 7px 8px 14px rgba(120, 101, 82, 0.12),
+    inset -7px -7px 14px rgba(255, 255, 255, 0.82);
+  --surface-translucent: rgba(255, 248, 240, 0.72);
+  --surface-hover: rgba(255, 255, 255, 0.42);
+  --surface-selected: rgba(255, 248, 240, 0.78);
+  --surface-button-primary: linear-gradient(145deg, #fff8f0, #f4dfd7);
+  --surface-button-secondary: rgba(255, 248, 240, 0.45);
+  --surface-result: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.56),
+    rgba(255, 248, 240, 0.44)
+  );
+  --surface-basic-formula: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 248, 240, 0.35)
+  );
+  --color-accent-mix-base: white;
+  --color-chart-shell: #fff8f0;
+  --color-chart-stroke: rgba(255, 255, 255, 0.86);
+  --color-chart-stroke-soft: rgba(255, 255, 255, 0.76);
+  --color-chart-center-stroke: #fffdf8;
+  --color-chart-center-start: #fffdf8;
+  --color-chart-center-mid: #fff8f0;
+  --color-chart-center-end: #eee4d8;
+  --color-chart-well-start: #f0e7dc;
+  --color-chart-well-end: #fff8f0;
+  --color-chart-icon-muted: #666066;
+  --color-chart-number-text: white;
+  --shadow-chart-dark: #8b7460;
+  --shadow-chart-light: #ffffff;
+  --shadow-chart-text: 2px 3px 0 rgba(255, 255, 255, 0.95),
+    0 3px 9px rgba(87, 69, 56, 0.16);
+  --shadow-chart-label: 1px 2px 0 rgba(255, 255, 255, 0.9),
+    0 4px 7px rgba(87, 69, 56, 0.12);
+  --shadow-chart-number: 1px 2px 5px rgba(87, 69, 56, 0.18),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.52);
+  --filter-chart-icon: drop-shadow(2px 3px 0 rgba(255, 255, 255, 0.8))
+    drop-shadow(0 3px 5px rgba(87, 69, 56, 0.14));
+  color: var(--color-app-text);
+  background: var(--color-app-background);
+  color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+:root[data-theme="dark"] {
+  --color-app-background: #131922;
+  --color-app-card: #1b2330;
+  --color-app-raised: #253142;
+  --color-app-text: #f4f0ea;
+  --color-app-muted: #b5bfcc;
+  --color-border-soft: rgba(255, 255, 255, 0.12);
+  --color-panel-gradient-start: rgba(42, 54, 72, 0.94);
+  --color-panel-gradient-end: rgba(24, 31, 42, 0.9);
+  --color-body-gradient-start: rgba(44, 58, 78, 0.66);
+  --color-body-gradient-end: rgba(10, 14, 20, 0.24);
+  --shadow-clay: 13px 18px 32px rgba(4, 7, 12, 0.42),
+    -10px -10px 24px rgba(77, 93, 116, 0.12),
+    inset 1px 1px 1px rgba(255, 255, 255, 0.11);
+  --shadow-clay-soft: 8px 12px 22px rgba(3, 6, 11, 0.36),
+    -8px -8px 18px rgba(86, 103, 124, 0.12),
+    inset 1px 1px 1px rgba(255, 255, 255, 0.1);
+  --shadow-inset: inset 7px 9px 18px rgba(3, 6, 11, 0.42),
+    inset -7px -8px 18px rgba(93, 111, 134, 0.12);
+  --shadow-panel: 10px 14px 26px rgba(4, 7, 12, 0.4),
+    -9px -9px 22px rgba(82, 100, 122, 0.11),
+    inset 1px 1px 1px rgba(255, 255, 255, 0.1);
+  --shadow-button: 7px 9px 15px rgba(4, 7, 12, 0.38),
+    -6px -6px 14px rgba(82, 100, 122, 0.11),
+    inset 1px 1px 1px rgba(255, 255, 255, 0.12);
+  --shadow-input: inset 7px 8px 14px rgba(3, 6, 11, 0.44),
+    inset -7px -7px 14px rgba(83, 99, 120, 0.12);
+  --surface-translucent: rgba(21, 28, 39, 0.74);
+  --surface-hover: rgba(255, 255, 255, 0.08);
+  --surface-selected: rgba(48, 62, 82, 0.82);
+  --surface-button-primary: linear-gradient(145deg, #334155, #202938);
+  --surface-button-secondary: rgba(20, 27, 38, 0.64);
+  --surface-result: linear-gradient(
+    145deg,
+    rgba(50, 64, 84, 0.74),
+    rgba(23, 30, 41, 0.68)
+  );
+  --surface-basic-formula: linear-gradient(
+    145deg,
+    rgba(53, 68, 89, 0.58),
+    rgba(23, 30, 41, 0.58)
+  );
+  --color-accent-mix-base: #111827;
+  --color-chart-shell: #202a38;
+  --color-chart-stroke: rgba(255, 255, 255, 0.22);
+  --color-chart-stroke-soft: rgba(255, 255, 255, 0.16);
+  --color-chart-center-stroke: rgba(255, 255, 255, 0.2);
+  --color-chart-center-start: #38475d;
+  --color-chart-center-mid: #273345;
+  --color-chart-center-end: #151c27;
+  --color-chart-well-start: #141b25;
+  --color-chart-well-end: #2a3546;
+  --color-chart-icon-muted: #c7ced8;
+  --color-chart-number-text: #101722;
+  --shadow-chart-dark: #03060b;
+  --shadow-chart-light: #53677f;
+  --shadow-chart-text: 2px 3px 0 rgba(10, 14, 20, 0.76),
+    0 3px 9px rgba(0, 0, 0, 0.32);
+  --shadow-chart-label: 1px 2px 0 rgba(8, 12, 18, 0.72),
+    0 4px 8px rgba(0, 0, 0, 0.34);
+  --shadow-chart-number: 1px 2px 5px rgba(0, 0, 0, 0.3),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.32);
+  --filter-chart-icon: drop-shadow(2px 3px 0 rgba(10, 14, 20, 0.58))
+    drop-shadow(0 3px 5px rgba(0, 0, 0, 0.3));
+  color-scheme: dark;
+}
+
 * {
   box-sizing: border-box;
+}
+
+html {
+  min-width: 300px;
+  min-height: 100%;
+  background: var(--color-app-background);
+  color: var(--color-app-text);
 }
 
 body {
@@ -20,8 +158,13 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    linear-gradient(135deg, rgba(255, 248, 240, 0.75), rgba(247, 243, 238, 0.2)),
-    #f7f3ee;
+    linear-gradient(
+      135deg,
+      var(--color-body-gradient-start),
+      var(--color-body-gradient-end)
+    ),
+    var(--color-app-background);
+  color: var(--color-app-text);
   font-family:
     Inter,
     ui-sans-serif,
@@ -30,6 +173,12 @@ body {
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+  background: inherit;
+  color: inherit;
 }
 
 button,
@@ -56,28 +205,64 @@ button {
 }
 
 @layer components {
+  .app-frame,
+  .header-icon,
+  .language-switcher {
+    border: 1px solid var(--color-border-soft);
+  }
+
+  .theme-toggle {
+    align-items: center;
+    background: var(--surface-button-secondary);
+    border: 1px solid var(--color-border-soft);
+    border-radius: 999px;
+    box-shadow: var(--shadow-clay-soft);
+    color: var(--color-app-text);
+    display: inline-flex;
+    font-size: 15px;
+    font-weight: 800;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    transition:
+      background 160ms ease,
+      box-shadow 160ms ease,
+      transform 160ms ease;
+  }
+
+  .theme-toggle:hover {
+    background: var(--surface-hover);
+    transform: translateY(-1px);
+  }
+
+  .theme-toggle:active {
+    transform: translateY(1px);
+  }
+
   .clay-panel {
-    border: 1px solid rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--color-border-soft);
     border-radius: 28px;
     background:
-      linear-gradient(145deg, rgba(255, 248, 240, 0.94), rgba(243, 238, 232, 0.88));
-    box-shadow:
-      10px 14px 24px rgba(120, 101, 82, 0.13),
-      -9px -9px 22px rgba(255, 255, 255, 0.78),
-      inset 1px 1px 1px rgba(255, 255, 255, 0.92);
+      linear-gradient(
+        145deg,
+        var(--color-panel-gradient-start),
+        var(--color-panel-gradient-end)
+      );
+    box-shadow: var(--shadow-panel);
     padding: 18px;
   }
 
   .calculator-shell {
     width: min(100%, 760px);
-    border: 1px solid rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--color-border-soft);
     border-radius: 28px;
     background:
-      linear-gradient(145deg, rgba(255, 248, 240, 0.94), rgba(243, 238, 232, 0.86));
-    box-shadow:
-      10px 14px 24px rgba(120, 101, 82, 0.13),
-      -9px -9px 22px rgba(255, 255, 255, 0.8),
-      inset 1px 1px 1px rgba(255, 255, 255, 0.94);
+      linear-gradient(
+        145deg,
+        var(--color-panel-gradient-start),
+        var(--color-panel-gradient-end)
+      );
+    box-shadow: var(--shadow-panel);
     padding: 20px;
   }
 
@@ -106,7 +291,7 @@ button {
 
   .chart-outer-label {
     align-items: center;
-    color: #2b2b2f;
+    color: var(--color-app-text);
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -126,9 +311,7 @@ button {
     font-size: 70px;
     font-weight: 900;
     line-height: 0.9;
-    text-shadow:
-      2px 3px 0 rgba(255, 255, 255, 0.95),
-      0 3px 9px rgba(87, 69, 56, 0.16);
+    text-shadow: var(--shadow-chart-text);
   }
 
   .chart-label {
@@ -138,7 +321,7 @@ button {
   }
 
   .chart-unit {
-    color: #2b2b2f;
+    color: var(--color-app-text);
     font-size: 18px;
     line-height: 1.2;
     margin-top: 6px;
@@ -151,9 +334,7 @@ button {
     line-height: 0.9;
     margin-bottom: 4px;
     opacity: 0.88;
-    text-shadow:
-      2px 3px 0 rgba(255, 255, 255, 0.9),
-      0 3px 7px rgba(87, 69, 56, 0.14);
+    text-shadow: var(--shadow-chart-text);
   }
 
   .chart-decorative-svg {
@@ -162,8 +343,7 @@ button {
     margin-bottom: 8px;
     opacity: 0.82;
     width: 58px;
-    filter: drop-shadow(2px 3px 0 rgba(255, 255, 255, 0.8))
-      drop-shadow(0 3px 5px rgba(87, 69, 56, 0.14));
+    filter: var(--filter-chart-icon);
   }
 
   .chart-outer-label-current .chart-decorative-svg,
@@ -187,7 +367,7 @@ button {
     background: transparent;
     border: 0;
     border-radius: 999px;
-    color: #2b2b2f;
+    color: var(--color-app-text);
     display: flex;
     gap: 10px;
     min-height: 34px;
@@ -201,7 +381,7 @@ button {
   }
 
   .chart-formula-button:hover {
-    background: rgba(255, 255, 255, 0.42);
+    background: var(--surface-hover);
     transform: translateY(-1px);
   }
 
@@ -210,22 +390,19 @@ button {
   }
 
   .chart-formula-button.is-selected {
-    background: rgba(255, 248, 240, 0.78);
+    background: var(--surface-selected);
     box-shadow:
-      4px 5px 10px rgba(120, 101, 82, 0.12),
-      -4px -4px 9px rgba(255, 255, 255, 0.78),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.84);
+      var(--shadow-clay-soft),
+      inset 0 0 0 1px var(--color-border-soft);
   }
 
   .chart-number {
     align-items: center;
     background: var(--accent);
-    border: 2px solid rgba(255, 255, 255, 0.68);
+    border: 2px solid var(--color-border-soft);
     border-radius: 999px;
-    box-shadow:
-      1px 2px 5px rgba(87, 69, 56, 0.18),
-      inset 1px 1px 2px rgba(255, 255, 255, 0.52);
-    color: white;
+    box-shadow: var(--shadow-chart-number);
+    color: var(--color-chart-number-text);
     display: inline-flex;
     flex: 0 0 auto;
     font-size: 16px;
@@ -251,7 +428,7 @@ button {
 
   .chart-center-label {
     align-items: center;
-    color: #2b2b2f;
+    color: var(--color-app-text);
     display: flex;
     flex-direction: column;
     font-size: 24px;
@@ -261,9 +438,7 @@ button {
     line-height: 1.04;
     pointer-events: none;
     text-align: center;
-    text-shadow:
-      1px 2px 0 rgba(255, 255, 255, 0.9),
-      0 4px 7px rgba(87, 69, 56, 0.12);
+    text-shadow: var(--shadow-chart-label);
     width: 100%;
   }
 
@@ -275,14 +450,11 @@ button {
 
   .basic-formula-card {
     align-items: center;
-    background:
-      linear-gradient(145deg, rgba(255, 255, 255, 0.55), rgba(255, 248, 240, 0.35));
-    border: 1px solid color-mix(in srgb, var(--accent) 34%, white);
+    background: var(--surface-basic-formula);
+    border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--color-accent-mix-base));
     border-radius: 14px;
     box-shadow:
-      5px 7px 12px rgba(120, 101, 82, 0.1),
-      -5px -5px 12px rgba(255, 255, 255, 0.7),
-      inset 1px 1px 1px rgba(255, 255, 255, 0.86);
+      var(--shadow-clay-soft);
     color: var(--accent);
     display: flex;
     flex-direction: column;
@@ -297,22 +469,19 @@ button {
   }
 
   .basic-formula-card:hover {
-    background: rgba(255, 255, 255, 0.55);
+    background: var(--surface-hover);
     transform: translateY(-1px);
   }
 
   .basic-formula-card:active {
-    box-shadow:
-      inset 5px 6px 12px rgba(120, 101, 82, 0.12),
-      inset -5px -5px 12px rgba(255, 255, 255, 0.72);
+    box-shadow: var(--shadow-inset);
     transform: translateY(1px);
   }
 
   .basic-formula-card.is-selected {
     box-shadow:
-      0 0 0 3px color-mix(in srgb, var(--accent) 20%, white),
-      7px 9px 14px rgba(120, 101, 82, 0.12),
-      -6px -6px 14px rgba(255, 255, 255, 0.76);
+      0 0 0 3px color-mix(in srgb, var(--accent) 20%, var(--color-accent-mix-base)),
+      var(--shadow-button);
   }
 
   .basic-formula-expression {
@@ -330,7 +499,7 @@ button {
   }
 
   .input-clay-group {
-    color: #2b2b2f;
+    color: var(--color-app-text);
     display: flex;
     flex-direction: column;
     font-size: 15px;
@@ -339,13 +508,11 @@ button {
   }
 
   .clay-input {
-    background: rgba(255, 248, 240, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.82);
+    background: var(--surface-translucent);
+    border: 1px solid var(--color-border-soft);
     border-radius: 18px;
-    box-shadow:
-      inset 7px 8px 14px rgba(120, 101, 82, 0.12),
-      inset -7px -7px 14px rgba(255, 255, 255, 0.82);
-    color: #2b2b2f;
+    box-shadow: var(--shadow-input);
+    color: var(--color-app-text);
     min-height: 52px;
     outline: none;
     padding: 0 16px;
@@ -356,16 +523,20 @@ button {
   }
 
   .clay-input:focus {
-    border-color: color-mix(in srgb, var(--accent) 44%, white);
+    border-color: color-mix(in srgb, var(--accent) 44%, var(--color-accent-mix-base));
     box-shadow:
-      inset 7px 8px 14px rgba(120, 101, 82, 0.12),
-      inset -7px -7px 14px rgba(255, 255, 255, 0.82),
+      var(--shadow-input),
       0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+
+  .clay-input::placeholder {
+    color: var(--color-app-muted);
+    opacity: 0.78;
   }
 
   .primary-clay-button,
   .secondary-clay-button {
-    border: 1px solid rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--color-border-soft);
     border-radius: 999px;
     font-weight: 900;
     min-height: 48px;
@@ -377,25 +548,20 @@ button {
   }
 
   .primary-clay-button {
-    background: linear-gradient(145deg, #fff8f0, #f4dfd7);
-    box-shadow:
-      7px 9px 15px rgba(120, 101, 82, 0.14),
-      -6px -6px 14px rgba(255, 255, 255, 0.78),
-      inset 1px 1px 1px rgba(255, 255, 255, 0.9);
-    color: #2b2b2f;
+    background: var(--surface-button-primary);
+    box-shadow: var(--shadow-button);
+    color: var(--color-app-text);
   }
 
   .secondary-clay-button {
-    background: rgba(255, 248, 240, 0.45);
-    box-shadow:
-      inset 5px 6px 12px rgba(120, 101, 82, 0.11),
-      inset -5px -5px 12px rgba(255, 255, 255, 0.76);
-    color: #77727a;
+    background: var(--surface-button-secondary);
+    box-shadow: var(--shadow-inset);
+    color: var(--color-app-muted);
   }
 
   .primary-clay-button:hover,
   .secondary-clay-button:hover {
-    background: rgba(255, 255, 255, 0.66);
+    background: var(--surface-hover);
     transform: translateY(-1px);
   }
 
@@ -405,15 +571,16 @@ button {
   }
 
   .result-card {
-    border: 1px solid color-mix(in srgb, var(--accent) 28%, white);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--color-accent-mix-base));
     border-radius: 24px;
-    background:
-      linear-gradient(145deg, rgba(255, 255, 255, 0.56), rgba(255, 248, 240, 0.44));
-    box-shadow:
-      7px 9px 16px rgba(120, 101, 82, 0.12),
-      -6px -6px 15px rgba(255, 255, 255, 0.72),
-      inset 1px 1px 1px rgba(255, 255, 255, 0.84);
+    background: var(--surface-result);
+    box-shadow: var(--shadow-button);
     padding: 18px;
+  }
+
+  .result-error-card {
+    background: var(--surface-result);
+    border: 1px solid color-mix(in srgb, #ff6b8a 30%, var(--color-accent-mix-base));
   }
 
   .result-value {

@@ -212,21 +212,21 @@ export function OhmFormulaCircle({
         >
           <defs>
             <filter id="outerRaised" x="-12%" y="-12%" width="124%" height="124%">
-              <feDropShadow dx="9" dy="12" stdDeviation="9" floodColor="#8b7460" floodOpacity="0.18" />
-              <feDropShadow dx="-7" dy="-7" stdDeviation="8" floodColor="#ffffff" floodOpacity="0.85" />
+              <feDropShadow dx="9" dy="12" stdDeviation="9" floodColor="var(--shadow-chart-dark)" floodOpacity="0.28" />
+              <feDropShadow dx="-7" dy="-7" stdDeviation="8" floodColor="var(--shadow-chart-light)" floodOpacity="0.42" />
             </filter>
             <filter id="centerRaised" x="-35%" y="-35%" width="170%" height="170%">
-              <feDropShadow dx="7" dy="9" stdDeviation="8" floodColor="#8b7460" floodOpacity="0.22" />
-              <feDropShadow dx="-7" dy="-7" stdDeviation="8" floodColor="#ffffff" floodOpacity="0.92" />
+              <feDropShadow dx="7" dy="9" stdDeviation="8" floodColor="var(--shadow-chart-dark)" floodOpacity="0.32" />
+              <feDropShadow dx="-7" dy="-7" stdDeviation="8" floodColor="var(--shadow-chart-light)" floodOpacity="0.45" />
             </filter>
             <radialGradient id="centerGradient" cx="34%" cy="28%" r="72%">
-              <stop offset="0%" stopColor="#FFFDF8" />
-              <stop offset="58%" stopColor="#FFF8F0" />
-              <stop offset="100%" stopColor="#EEE4D8" />
+              <stop offset="0%" stopColor="var(--color-chart-center-start)" />
+              <stop offset="58%" stopColor="var(--color-chart-center-mid)" />
+              <stop offset="100%" stopColor="var(--color-chart-center-end)" />
             </radialGradient>
             <radialGradient id="wellGradient" cx="45%" cy="40%" r="70%">
-              <stop offset="0%" stopColor="#F0E7DC" />
-              <stop offset="100%" stopColor="#FFF8F0" />
+              <stop offset="0%" stopColor="var(--color-chart-well-start)" />
+              <stop offset="100%" stopColor="var(--color-chart-well-end)" />
             </radialGradient>
           </defs>
 
@@ -234,7 +234,7 @@ export function OhmFormulaCircle({
             cx={center}
             cy={center}
             r={375}
-            fill="#FFF8F0"
+            fill="var(--color-chart-shell)"
             opacity="0.98"
             filter="url(#outerRaised)"
           />
@@ -243,7 +243,7 @@ export function OhmFormulaCircle({
             cy={center}
             r={268}
             fill="url(#wellGradient)"
-            stroke="#ffffff"
+            stroke="var(--color-chart-stroke)"
             strokeOpacity="0.92"
             strokeWidth="6"
           />
@@ -264,7 +264,11 @@ export function OhmFormulaCircle({
                   section.endAngle,
                 )}
                 fill={colorWithOpacity(quantity.color, isActive ? 0.34 : 0.22)}
-                stroke={isActive ? colorWithOpacity(quantity.color, 0.7) : "rgba(255,255,255,0.86)"}
+                stroke={
+                  isActive
+                    ? colorWithOpacity(quantity.color, 0.7)
+                    : "var(--color-chart-stroke)"
+                }
                 strokeWidth={isActive ? 4 : 6}
                 className="chart-path"
                 onClick={() => onQuantitySelect(section.quantity)}
@@ -287,7 +291,11 @@ export function OhmFormulaCircle({
                   section.endAngle,
                 )}
                 fill={colorWithOpacity(quantity.color, isActive ? 0.2 : 0.13)}
-                stroke={isActive ? colorWithOpacity(quantity.color, 0.62) : "rgba(255,255,255,0.76)"}
+                stroke={
+                  isActive
+                    ? colorWithOpacity(quantity.color, 0.62)
+                    : "var(--color-chart-stroke-soft)"
+                }
                 strokeWidth={isActive ? 4 : 5}
                 className="chart-path inner-chart-path"
                 onClick={() => onQuantitySelect(section.quantity)}
@@ -300,7 +308,7 @@ export function OhmFormulaCircle({
             cy={center}
             r={70}
             fill="url(#centerGradient)"
-            stroke="#FFFDF8"
+            stroke="var(--color-chart-center-stroke)"
             strokeWidth="4"
             filter="url(#centerRaised)"
           />
@@ -374,7 +382,7 @@ export function OhmFormulaCircle({
               <svg className="chart-center-icon" viewBox="0 0 36 36" aria-hidden="true">
                 <path
                   d="M20.8 4.4 11.4 19.5h7.1l-2.1 11.4 9.2-16.5h-6.8l2-10Z"
-                  fill="#666066"
+                  fill="var(--color-chart-icon-muted)"
                 />
               </svg>
             </div>
